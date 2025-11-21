@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 Physics: Heat & State Change Exam</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-top: 10px solid #4169e1; /* Royal Blue */
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+        h1 {
+            color: #4169e1;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #ff6347; /* Tomato */
+            border-left: 5px solid #ff6347;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        .student-info {
+            background-color: #e6e6fa; /* Lavender */
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 30px;
+            border: 1px solid #dcdcdc;
+        }
+        .student-info label {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        .student-info input {
+            padding: 10px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 250px;
+        }
+        .question-block {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        .question-block:hover {
+            transform: translateX(5px);
+            border-left: 5px solid #32cd32; /* Lime Green */
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .options label:hover {
+            background-color: #f9f9f9;
+        }
+        .hint {
+            margin-top: 10px;
+            font-style: italic;
+            color: #888;
+            font-size: 0.9em;
+            background-color: #fffacd;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .open-ended-input {
+            width: 100%;
+            padding: 10px;
+            font-family: 'Times New Roman', Times, serif;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        .btn-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            margin: 10px;
+            font-family: 'Times New Roman', Times, serif;
+            transition: background-color 0.3s;
+        }
+        .submit-btn {
+            background-color: #32cd32;
+            color: white;
+        }
+        .submit-btn:hover {
+            background-color: #228b22;
+        }
+        .download-btn {
+            background-color: #4169e1;
+            color: white;
+            display: none; /* Hidden until submission */
+        }
+        .download-btn:hover {
+            background-color: #0000cd;
+        }
+        .results-area {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0fff0;
+            border: 2px solid #32cd32;
+            border-radius: 10px;
+        }
+        .math-q {
+            color: #8b0000; /* Dark Red for Math questions identifier */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Physics Examination: Heat & State Change</h1>
+        <p>Grade 7 Thai Bilingual Program | Time: 60 Minutes</p>
+        <p>Topics: Specific Heat Capacity, Latent Heat, Heating Curves</p>
+    </header>
+
+    <div class="student-info">
+        <div>
+            <label for="studentName">Student Name:</label>
+            <input type="text" id="studentName" placeholder="Enter your full name">
+        </div>
+        <div>
+            <label for="studentNumber">Student Number:</label>
+            <input type="text" id="studentNumber" placeholder="Enter your number">
+        </div>
+    </div>
+
+    <!-- SET 1: MCQs -->
+    <h2>Set 1: Multiple Choice Questions (25 Marks)</h2>
+    <p><i>Instructions: Select the best answer for each question. <span style="color:#8b0000">(M)</span> indicates a Math problem.</i></p>
+    
+    <div id="mcq-container"></div>
+
+    <!-- SET 2: Open Ended -->
+    <h2>Set 2: Open-Ended Questions (15 Marks)</h2>
+    <p><i>Instructions: Answer in one or two sentences or show the final value.</i></p>
+    
+    <div id="open-container"></div>
+
+    <div class="btn-section">
+        <button class="submit-btn" onclick="submitExam()">Submit & Auto-Grade</button>
+        <br><br>
+        <button class="download-btn" id="dl-answer" onclick="downloadAnswerSheet()">Download Answer Sheet (.doc)</button>
+        <button class="download-btn" id="dl-report" onclick="downloadGradingReport()">Download Grading Report (.doc)</button>
+    </div>
+
+    <div id="results" class="results-area">
+        <h3>Exam Completed!</h3>
+        <p id="score-display"></p>
+        <p>Please download your grading report for the detailed answer key and explanations.</p>
+    </div>
+</div>
+
+<script>
+    // --- DATA SOURCE ---
+    
+    const mcqs = [
+        // KNOWLEDGE BASED (1-12)
+        {
+            q: "1. What is the definition of Specific Heat Capacity (c)?",
+            options: ["The energy to melt 1kg of solid.", "The energy to boil 1kg of liquid.", "The energy to raise the temperature of 1kg of a substance by 1°C.", "The energy to freeze 1kg of water."],
+            correct: 2,
+            hint: "Think about 'Capacity' to hold heat while temperature rises."
+        },
+        {
+            q: "2. In the formula Q = mL, what does 'L' represent?",
+            options: ["Length of the object", "Specific Latent Heat", "Liquid State", "Lost Energy"],
+            correct: 1,
+            hint: "This formula is used when temperature is NOT changing."
+        },
+        {
+            q: "3. Why does the temperature of ice remain at 0°C while it melts, even though heat is added?",
+            options: ["The thermometer is broken.", "The energy is used to break molecular bonds instead of raising temperature.", "Ice cannot get hotter than 0°C.", "The heat energy is disappearing."],
+            correct: 1,
+            hint: "Think about Potential Energy vs Kinetic Energy."
+        },
+        {
+            q: "4. Which substance has a higher 'thermal inertia' (takes longer to heat up): Water or Metal?",
+            options: ["Water", "Metal", "They are the same", "Depends on the color"],
+            correct: 0,
+            hint: "Think about why the sea is cool on a hot day."
+        },
+        {
+            q: "5. On a heating curve graph, what do the flat horizontal lines (plateaus) represent?",
+            options: ["Temperature rising", "Cooling down", "Phase Change", "Kinetic Energy increasing"],
+            correct: 2,
+            hint: "The temperature is not going up."
+        },
+        {
+            q: "6. On a heating curve graph, what do the sloped lines represent?",
+            options: ["Phase Change", "Temperature Change (Kinetic Energy change)", "Latent Heat", "Nothing"],
+            correct: 1,
+            hint: "The thermometer reading is climbing."
+        },
+        {
+            q: "7. What is the process called when a solid turns into a liquid?",
+            options: ["Freezing", "Condensation", "Melting", "Evaporation"],
+            correct: 2,
+            hint: "Ice becoming water."
+        },
+        {
+            q: "8. What is the process called when a liquid turns into a gas?",
+            options: ["Fusion", "Vaporization (Boiling)", "Freezing", "Sublimation"],
+            correct: 1,
+            hint: "Water becoming steam."
+        },
+        {
+            q: "9. Specific Latent Heat of Fusion relates to which change?",
+            options: ["Liquid to Gas", "Solid to Liquid", "Gas to Liquid", "Solid to Gas"],
+            correct: 1,
+            hint: "'Fusion' implies coming together or breaking apart solids."
+        },
+        {
+            q: "10. If a substance has a LOW Specific Heat Capacity, it will:",
+            options: ["Heat up very slowly.", "Heat up very quickly.", "Never change temperature.", "Turn into gas immediately."],
+            correct: 1,
+            hint: "Think of a metal slide in the summer sun."
+        },
+        {
+            q: "11. Which form of energy increases during a Phase Change (plateau)?",
+            options: ["Kinetic Energy", "Potential Energy", "Solar Energy", "Sound Energy"],
+            correct: 1,
+            hint: "The molecules are moving further apart, not faster."
+        },
+        {
+            q: "12. What is the unit for Specific Heat Capacity?",
+            options: ["Joules (J)", "kg", "J/kg·°C", "J/kg"],
+            correct: 2,
+            hint: "Energy per mass per degree."
+        },
+        // MATH BASED (13-25)
+        {
+            q: "13. (M) Simple: How much heat (Q) is needed to raise 2 kg of water by 1°C? (c = 4,200 J/kg·°C)",
+            options: ["2,100 J", "4,200 J", "8,400 J", "10,000 J"],
+            correct: 2,
+            hint: "Use Q = mcΔt. Here Δt is 1."
+        },
+        {
+            q: "14. (M) Simple: Calculate the energy to melt 2 kg of ice. (L_fusion = 333,000 J/kg)",
+            options: ["166,500 J", "666,000 J", "333,000 J", "335,000 J"],
+            correct: 1,
+            hint: "Use Q = mL."
+        },
+        {
+            q: "15. (M) Moderate: A 5 kg block of concrete heats up by 10°C. If c = 800 J/kg·°C, find Q.",
+            options: ["4,000 J", "8,000 J", "40,000 J", "400,000 J"],
+            correct: 2,
+            hint: "Multiply mass, c, and temperature change."
+        },
+        {
+            q: "16. (M) Moderate: You have 0.5 kg of water. How much energy to heat it from 20°C to 30°C? (c = 4,200 J/kg·°C)",
+            options: ["21,000 J", "42,000 J", "2,100 J", "4,200 J"],
+            correct: 0,
+            hint: "First, find Δt (30 - 20)."
+        },
+        {
+            q: "17. (M) Moderate: How much energy is released when 0.1 kg of steam condenses? (L_vapor = 2,300,000 J/kg)",
+            options: ["23,000 J", "230,000 J", "2,300,000 J", "230 J"],
+            correct: 1,
+            hint: "Use Q = mL. Divide L by 10."
+        },
+        {
+            q: "18. (M) Moderate: If Q = 4,200 J is added to 1 kg of water (c=4,200), what is the temperature rise?",
+            options: ["1°C", "10°C", "100°C", "0.1°C"],
+            correct: 0,
+            hint: "Rearrange Q = mcΔt to find Δt = Q / (mc)."
+        },
+        {
+            q: "19. (M) Advanced: Calculate energy to melt 3 kg of lead. (L = 25,000 J/kg)",
+            options: ["25,000 J", "50,000 J", "75,000 J", "100,000 J"],
+            correct: 2,
+            hint: "Simple multiplication."
+        },
+        {
+            q: "20. (M) Advanced: Which requires more energy? Heating 1kg water by 10°C (c=4200) OR Melting 0.1kg ice (L=333,000)?",
+            options: ["Heating the water", "Melting the ice", "They are equal", "Impossible to know"],
+            correct: 0,
+            hint: "Calculate both: (1*4200*10) vs (0.1*333000)."
+        },
+        {
+            q: "21. (M) Advanced: To boil 0.2 kg of water at 100°C into steam. (L_vap = 2,260,000 J/kg).",
+            options: ["452,000 J", "4,520,000 J", "226,000 J", "113,000 J"],
+            correct: 0,
+            hint: "Q = 0.2 x 2,260,000."
+        },
+        {
+            q: "22. (M) Advanced: You add 10,000 J to a 2 kg block. Temp rises 5°C. What is specific heat 'c'?",
+            options: ["500 J/kg·°C", "1,000 J/kg·°C", "2,000 J/kg·°C", "100 J/kg·°C"],
+            correct: 1,
+            hint: "c = Q / (mΔt)."
+        },
+        {
+            q: "23. (M) Challenge: Heat 1kg ice from -10°C to 0°C. (c_ice = 2,100 J/kg·°C).",
+            options: ["2,100 J", "21,000 J", "42,000 J", "0 J"],
+            correct: 1,
+            hint: "Δt is 10 degrees."
+        },
+        {
+            q: "24. (M) Challenge: Total energy to melt 1 kg of ice at 0°C AND then heat the water to 10°C? (L=333,000, c=4,200)",
+            options: ["333,000 J", "375,000 J", "42,000 J", "375,000 J"],
+            correct: 1,
+            hint: "Step 1: Melt (333,000). Step 2: Heat (1*4200*10). Add them."
+        },
+        {
+            q: "25. (M) Concept Math: If you double the mass of water, how much heat do you need to reach the same temperature?",
+            options: ["Half the heat", "The same heat", "Double the heat", "Four times the heat"],
+            correct: 2,
+            hint: "Look at the 'm' in Q = mcΔt."
+        }
+    ];
+
+    const openEnded = [
+        // KNOWLEDGE (1-7)
+        { q: "1. Name the phase change from Solid to Liquid.", hint: "Starts with M." },
+        { q: "2. Name the phase change from Gas to Liquid.", hint: "Starts with C. Happens on a cold glass." },
+        { q: "3. Does temperature change during a phase change? (Yes/No)", hint: "Look at the flat part of the graph." },
+        { q: "4. Which state of matter has the strongest bonds between molecules?", hint: "Solid, Liquid, or Gas?" },
+        { q: "5. Why is steam at 100°C more dangerous than water at 100°C?", hint: "Think about the extra hidden energy." },
+        { q: "6. What is the symbol used for Heat Energy?", hint: "It is a letter used in the formulas." },
+        { q: "7. Explain 'Thermal Inertia' in one sentence.", hint: "Resistance to..." },
+        
+        // MATH (8-15)
+        { q: "8. (M) Calculate Q to heat 3kg water by 2°C. (c=4200).", hint: "3 x 4200 x 2" },
+        { q: "9. (M) Calculate Q to melt 5kg of substance X (L=200).", hint: "5 x 200" },
+        { q: "10. (M) If Q=500, m=2, Δt=5. Find c.", hint: "c = 500 / (2x5)" },
+        { q: "11. (M) Mass = 10kg. Latent Heat = 50 J/kg. Total Energy?", hint: "Multiplication." },
+        { q: "12. (M) Water cools from 100°C to 90°C. What is Δt?", hint: "Difference in temperature." },
+        { q: "13. (M) Heat 0.5kg ice (-10°C to 0°C). c_ice=2100. Energy?", hint: "0.5 x 2100 x 10" },
+        { q: "14. (M) A heater gives 100J per second. How much energy in 10 seconds?", hint: "Power x Time." },
+        { q: "15. (M) If L_fusion is 333 kJ/kg, write this in J/kg.", hint: "kilo means 1000." }
+    ];
+
+    // --- RENDER EXAM ---
+    
+    function renderExam() {
+        const mcqContainer = document.getElementById('mcq-container');
+        mcqs.forEach((item, index) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+            block.innerHTML = `
+                <div class="question-text">${item.q}</div>
+                <div class="options">
+                    ${item.options.map((opt, i) => `
+                        <label>
+                            <input type="radio" name="mcq_${index}" value="${i}"> 
+                            ${['A','B','C','D'][i]}. ${opt}
+                        </label>
+                    `).join('')}
+                </div>
+                <div class="hint">Hint: ${item.hint}</div>
+            `;
+            mcqContainer.appendChild(block);
+        });
+
+        const openContainer = document.getElementById('open-container');
+        openEnded.forEach((item, index) => {
+            const block = document.createElement('div');
+            block.className = 'question-block';
+            block.innerHTML = `
+                <div class="question-text">${item.q}</div>
+                <input type="text" class="open-ended-input" name="open_${index}" placeholder="Type your answer here...">
+                <div class="hint">Hint: ${item.hint}</div>
+            `;
+            openContainer.appendChild(block);
+        });
+    }
+
+    renderExam();
+
+    // --- SUBMISSION & GRADING ---
+    
+    let studentScore = 0;
+    let maxScore = mcqs.length; // Only grading MCQs automatically for the score
+    let answersObj = { mcq: [], open: [] };
+
+    function submitExam() {
+        const name = document.getElementById('studentName').value;
+        const num = document.getElementById('studentNumber').value;
+        
+        if(!name || !num) {
+            alert("Please enter your Name and Student Number.");
+            return;
+        }
+
+        studentScore = 0;
+        answersObj.mcq = [];
+        answersObj.open = [];
+
+        // Grade MCQs
+        mcqs.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="mcq_${index}"]:checked`);
+            let userAns = selected ? parseInt(selected.value) : -1;
+            let isCorrect = userAns === item.correct;
+            if (isCorrect) studentScore++;
+            
+            answersObj.mcq.push({
+                q: item.q,
+                userVal: userAns !== -1 ? ['A','B','C','D'][userAns] : "No Answer",
+                correctVal: ['A','B','C','D'][item.correct],
+                correctText: item.options[item.correct],
+                isCorrect: isCorrect
+            });
+        });
+
+        // Capture Open Ended
+        openEnded.forEach((item, index) => {
+            const val = document.querySelector(`input[name="open_${index}"]`).value;
+            answersObj.open.push({
+                q: item.q,
+                userVal: val
+            });
+        });
+
+        // Update UI
+        document.getElementById('score-display').innerHTML = `Your MCQ Score: <b>${studentScore} / ${maxScore}</b>`;
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('dl-answer').style.display = 'inline-block';
+        document.getElementById('dl-report').style.display = 'inline-block';
+        
+        // Scroll to bottom
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    // --- DOWNLOAD GENERATION ---
+
+    function generateDocBlob(content, filename) {
+        const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' " +
+            "xmlns:w='urn:schemas-microsoft-com:office:word' " +
+            "xmlns='http://www.w3.org/TR/REC-html40'>" +
+            "<head><meta charset='utf-8'><title>Export HTML to Word Document with JavaScript</title></head><body>";
+        const footer = "</body></html>";
+        const sourceHTML = header + content + footer;
+        
+        const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+        const fileDownload = document.createElement("a");
+        document.body.appendChild(fileDownload);
+        fileDownload.href = source;
+        fileDownload.download = filename;
+        fileDownload.click();
+        document.body.removeChild(fileDownload);
+    }
+
+    function downloadAnswerSheet() {
+        const name = document.getElementById('studentName').value;
+        const num = document.getElementById('studentNumber').value;
+        
+        let content = `
+            <h1 style="color:blue">Answer Sheet</h1>
+            <p><b>Student Name:</b> ${name}</p>
+            <p><b>Student Number:</b> ${num}</p>
+            <hr>
+            <h2>Set 1: MCQ Answers</h2>
+            <table border="1" cellpadding="5" style="border-collapse:collapse; width:100%">
+                <tr><th>#</th><th>Your Answer</th></tr>
+                ${answersObj.mcq.map((a, i) => `<tr><td>${i+1}</td><td>${a.userVal}</td></tr>`).join('')}
+            </table>
+            <br>
+            <h2>Set 2: Open-Ended Answers</h2>
+            <table border="1" cellpadding="5" style="border-collapse:collapse; width:100%">
+                <tr><th>#</th><th>Question</th><th>Your Answer</th></tr>
+                ${answersObj.open.map((a, i) => `<tr><td>${i+1}</td><td>${a.q}</td><td>${a.userVal}</td></tr>`).join('')}
+            </table>
+        `;
+        generateDocBlob(content, `AnswerSheet_${name}.doc`);
+    }
+
+    function downloadGradingReport() {
+        const name = document.getElementById('studentName').value;
+        
+        // Open Ended Model Answers (Hardcoded for report)
+        const openModelAnswers = [
+            "Melting", "Condensation", "No", "Solid", 
+            "Steam contains extra Latent Heat energy.", "Q", 
+            "Resistance to change in temperature.",
+            "25,200 J", "1,000 J", "50 J/kg·°C", "500 J", 
+            "10°C", "10,500 J", "1,000 J", "333,000 J/kg"
+        ];
+
+        let content = `
+            <h1 style="color:green">Grading Report</h1>
+            <p><b>Student Name:</b> ${name}</p>
+            <p><b>MCQ Score:</b> ${studentScore} / ${maxScore}</p>
+            <hr>
+            <h2>Set 1: MCQ Detailed Check</h2>
+            <table border="1" cellpadding="5" style="border-collapse:collapse; width:100%">
+                <tr style="background-color:#eee"><th>Q#</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr>
+                ${answersObj.mcq.map((a, i) => `
+                    <tr>
+                        <td>${i+1}</td>
+                        <td>${a.userVal}</td>
+                        <td>${a.correctVal} (${a.correctText})</td>
+                        <td style="color:${a.isCorrect ? 'green' : 'red'}">${a.isCorrect ? 'CORRECT' : 'WRONG'}</td>
+                    </tr>
+                `).join('')}
+            </table>
+            <br>
+            <h2>Set 2: Open-Ended Model Answers</h2>
+            <p><i>Compare your answers with the model answers below.</i></p>
+            <table border="1" cellpadding="5" style="border-collapse:collapse; width:100%">
+                <tr style="background-color:#eee"><th>Q#</th><th>Your Answer</th><th>Model Answer</th></tr>
+                ${answersObj.open.map((a, i) => `
+                    <tr>
+                        <td>${i+1}</td>
+                        <td>${a.userVal}</td>
+                        <td style="color:blue">${openModelAnswers[i]}</td>
+                    </tr>
+                `).join('')}
+            </table>
+        `;
+        generateDocBlob(content, `GradingReport_${name}.doc`);
+    }
+
+</script>
+
+</body>
+</html>
